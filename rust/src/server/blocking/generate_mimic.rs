@@ -23,6 +23,7 @@ pub async fn generate_mimic(request: RequestPayload, sender: SenderHandle) -> Re
         feature_configuration,
         feature_weights,
         rng,
+        target_len
     } = request;
     let InitializedJob {
         mut sender,
@@ -35,6 +36,7 @@ pub async fn generate_mimic(request: RequestPayload, sender: SenderHandle) -> Re
         &feature_configuration,
         feature_weights,
         rng,
+        target_len,
         sender
     ));
     const NOTIFICATION_INTERVAL: Duration = Duration::from_millis(200);
@@ -103,6 +105,7 @@ mod init_job {
         feature_configuration: &FeatureContainerUserFacing,
         feature_weights: HashMap<String, f64>,
         rng: RngSpec,
+        target_len: Option<usize>,
         sender: SenderHandle,
     ) -> Result<ControlFlow<(), InitializedJob>, JsValue> {
         let FeaturizerCompilation {
@@ -141,7 +144,7 @@ mod init_job {
         let initial_sequence = match generate_random_starting_sequence(
             &mut featurizer,
             rng,
-            sequence.len(),
+            target_len.unwrap_or(sequence.len()),
             MAX_ATTEMPTS,
         ) {
             Ok(seq) => seq,

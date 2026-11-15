@@ -18,6 +18,9 @@ pub struct RequestPayload {
     pub feature_weights: HashMap<String, f64>,
     /// RNG spec for generating the initial random string of aminoacids.
     pub rng: RngSpec,
+    /// Length of the desired sequence, defaulting to the input sequence length.
+    #[serde(default)]
+    pub target_len: Option<usize>
 }
 mod yield_data {
     use crate::{
