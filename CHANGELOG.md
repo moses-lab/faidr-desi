@@ -32,7 +32,7 @@ had the following documentation sections:
 - Background concepts
 - About these features
 
-## [1.0.1] - 2026-11-15
+## [1.1.0] - 2026-11-15
 
 ### Added
 
