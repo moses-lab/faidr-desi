@@ -11,6 +11,7 @@ export default function GenerateMimicActiveJob(props: {
   rng: {
     seed: number;
   };
+  targetLen: number | null;
   reqTimestamp: number;
 }) {
   const { initError, progressData, progressError, startTimestamp } =

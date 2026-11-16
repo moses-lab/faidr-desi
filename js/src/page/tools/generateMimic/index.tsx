@@ -1,15 +1,15 @@
 import { useMemo, useState } from "react";
-import RngPicker from "@/page/tools/generateMimic/rngPicker";
-import { checkAllFeatures } from "@/lib/utils";
+import { checkAllFeatures, cn } from "@/lib/utils";
 import { NormalError, UnexpectedError } from "@/components/errors";
 import { FEATURE_CONFIGURATION, type IDRome } from "@/lib/consts";
 import useFeaturizeEndpoint from "@/backend/apis/featurize";
 import IdromePicker from "@/components/idromePicker";
 import Header from "./header";
-import { parseRngHint } from "./utils";
+import { parseRngHint, validateTargetLen } from "./advancedOptions/utils";
 import GenerateMimicActiveJob from "./activeJob";
 import { Button } from "@/components/ui/button";
 import Faqs from "./faqs";
+import AdvancedOptions from "./advancedOptions";
 
 export default function GenerateMimic(props: {
   sequence: string;
@@ -27,6 +27,7 @@ export default function GenerateMimic(props: {
   } = props;
   const [reqTimestamp, setReqTimestamp] = useState(() => Date.now());
   const [rngHint, setRngHint] = useState("");
+  const [targetLenText, setTargetLenText] = useState("");
   const rngInfo = parseRngHint(rngHint, reqTimestamp);
   const { rngSeed } = rngInfo;
   const rng = { seed: rngSeed };
@@ -54,6 +55,8 @@ export default function GenerateMimic(props: {
       />
     );
   }
+  const targetLenR = validateTargetLen(targetLenText);
+  const inputError = targetLenR.case === "err" ? `Please choose a different target length\n(${targetLenR.msg})` : null;
   const hasActiveJob = freezeInputs;
   const setActiveJob = setFreezeInputs;
   return (
@@ -64,11 +67,13 @@ export default function GenerateMimic(props: {
         forKO={false}
         idromeState={idromeState}
       ></IdromePicker>
-      <RngPicker
+      <AdvancedOptions
         disabled={freezeInputs}
         rngHintState={[rngHint, setRngHint]}
         rngSeed={rngSeed}
-      ></RngPicker>
+        targetSequenceLen={sequence.length}
+        targetLenTextState={[targetLenText, setTargetLenText]}
+      ></AdvancedOptions>
       <div className="flex flex-col gap-2 p-4 border rounded-md border-primary">
         <p className="font-bold underline">Submit your design job</p>
         <p className="text-muted-foreground">
@@ -80,7 +85,7 @@ export default function GenerateMimic(props: {
             setActiveJob(true);
             setReqTimestamp(Date.now());
           }}
-          disabled={freezeInputs}
+          disabled={freezeInputs || targetLenR.case === "err"}
         >
           Click to design
         </Button>
@@ -96,11 +101,17 @@ export default function GenerateMimic(props: {
           featureConfiguration={featureConfiguration}
           featureWeights={featureWeights}
           rng={rng}
+          targetLen={targetLenR.data!}
           reqTimestamp={reqTimestamp}
         ></GenerateMimicActiveJob>
       ) : (
-        <div className="p-4 border rounded-md border-input text-muted-foreground">
-          Click the button above and design results will be displayed here.
+        <div
+          className={cn(
+            "p-4 border rounded-md border-input text-muted-foreground whitespace-pre-line",
+            inputError && "text-destructive",
+          )}
+        >
+          {inputError || "Click the button above and design results will be displayed here."}
         </div>
       )}
       <Faqs />

@@ -12,9 +12,10 @@ export default function useGenerateMimicEndpoint(args: {
   rng: {
     seed: number;
   };
+  targetLen: number | null;
   reqTimestamp: number;
 }) {
-  const { sequence, featureConfiguration, featureWeights, rng, reqTimestamp } =
+  const { sequence, featureConfiguration, featureWeights, rng, targetLen, reqTimestamp } =
     args;
   const request = {
     endpoint: "generate-mimic",
@@ -22,6 +23,7 @@ export default function useGenerateMimicEndpoint(args: {
     featureConfiguration,
     featureWeights,
     rng,
+    targetLen
   };
   const [initError, setInitError] = useState<string | null>(null);
   const [progressData, setProgressData] = useState<DesignStatus>(() => ({
