@@ -31,3 +31,14 @@ had the following documentation sections:
 
 - Background concepts
 - About these features
+
+## [1.0.1] - 2026-11-15
+
+### Added
+
+Backend:
+- Adjustable `target_len` parameter in feature mimic endpoint.
+
+Frontend:
+- Custom designed sequence length picker component, beside RNGPicker
+- Percent identity between two different length sequences is not reported
