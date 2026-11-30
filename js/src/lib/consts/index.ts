@@ -11,9 +11,9 @@ import {
 /** The minimum sequence length good enough
  * for the scope of this project. */
 export const MIN_SEQUENCE_LENGTH = 5;
-/** IDRomes used as feature weights, means, or minimums. */
+/** IDRomes used as feature weights, means, or extremums. */
 export type IDRome = "yeast" | "human";
-/** Feature mins+maxes over different IDRomes for KO design. */
+/** Feature mins and maxes over different IDRomes for KO design. */
 export const FEATURE_EXTREMUMS: Record<
   IDRome,
   Record<string, { min: number; max: number }>
@@ -21,7 +21,9 @@ export const FEATURE_EXTREMUMS: Record<
   yeast: YEAST_FEATURE_EXTREMUMS,
   human: HUMAN_FEATURE_EXTREMUMS,
 };
-/** Feature minimums over different IDRomes for KO design. */
+/** Feature minimums over different IDRomes for KO design
+ * (using old feature KO UI layout).
+ */
 export const FEATURE_MINIMUMS: Record<IDRome, Record<string, number>> = (() => {
   const extremumsToMins = (ext: Record<string, { min: number }>) =>
     Object.fromEntries(

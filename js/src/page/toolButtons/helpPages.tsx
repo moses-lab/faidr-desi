@@ -26,9 +26,10 @@ export function GenerateKOHelp() {
     <div className="flex flex-col">
       <p className="text-sm max-w-xs leading-relaxed">
         A "feature knockout" starts from a reference (input) sequence and uses
-        point mutations to drive a user-defined subset of features to the IDRome
-        minimum, while keeping the other sequence features unchanged. This has
-        been explored in a paper which is currently under revision [Huang{" "}
+        point mutations to drive a user-defined subset of features away from
+        wild-type (e.g., towards extreme values), while keeping the other
+        sequence features unchanged. This has been explored in an accompanying
+        manuscript to this software [Huang{" "}
         <span className="italic">et al.</span>, Bioinformatics. (2026)].
       </p>
     </div>

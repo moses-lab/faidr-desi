@@ -29,9 +29,10 @@ export default function IdromePicker(props: {
         proteome).
       </p>
       <p className="text-muted-foreground">
-        Currently you can choose between {forKO && " minimums and"} weights of
-        feature values in a human or a yeast IDRome. Use the switch below to
-        change which IDRome is being used.
+        Currently you can choose between{" "}
+        {forKO && " extreme values (i.e., min or max) and"} weights of feature
+        values in a human or a yeast IDRome. Use the switch below to change
+        which IDRome is being used.
       </p>
 
       <Alert className="flex flex-row">

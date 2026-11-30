@@ -10,8 +10,8 @@ export default function Header() {
         <p className="text-justify text-muted-foreground">
           Use this program to design a sequence that preserves most of the{" "}
           {NUM_FEATURES} sequence features of your input sequence, but sets
-          specific sequence features that you want to ablate to the IDRome
-          minimum.
+          specific sequence features that you want to perturb to extreme (i.e.,
+          minimum or maximum) or custom values.
         </p>
       </div>
     </>
