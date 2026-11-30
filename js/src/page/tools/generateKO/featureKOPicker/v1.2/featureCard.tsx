@@ -85,9 +85,11 @@ export default function FeatureCard(props: {
                     ? "default"
                     : "outline"
                 }
+                disabled={inputFValue === refMin}
                 onClick={() => setTargetFValue(refMin)}
               >
-                IDRome min ({refMin.toPrecision(3)})
+                IDRome min (
+                {inputFValue === refMin ? "no change" : refMin.toPrecision(3)})
               </Button>
               <Button
                 className="flex-1 text-xs rounded-sm"
@@ -96,9 +98,11 @@ export default function FeatureCard(props: {
                     ? "default"
                     : "outline"
                 }
+                disabled={inputFValue === refMax}
                 onClick={() => setTargetFValue(refMax)}
               >
-                IDRome max ({refMax.toPrecision(3)})
+                IDRome max (
+                {inputFValue === refMax ? "no change" : refMax.toPrecision(3)})
               </Button>
             </div>
             <div className="text-center">OR</div>
