@@ -35,16 +35,25 @@ export default function FeatureCard(props: {
       <PopoverTrigger className="w-full">
         <div
           className={cn(
-            "items-center flex flex-row text-sm rounded-sm px-1.5 hover:-translate-y-0.5",
+            "items-center flex flex-row text-sm rounded-sm px-1.5 hover:-translate-y-px",
             selectedForKO
               ? "text-background bg-primary border-primary"
               : "bg-card border-card",
             disabled && "opacity-70",
           )}
         >
-          <span className="flex-1 truncate font-medium self-left text-left">
-            {featureID}
-          </span>
+          <div className="flex-1 items-start flex flex-row">
+            <span
+              className={cn(
+                "rounded-sm truncate font-medium text-left px-2 shadow-sm border",
+                selectedForKO
+                  ? "bg-primary border-accent text-background"
+                  : "text-muted-foreground bg-accent",
+              )}
+            >
+              {featureID}
+            </span>
+          </div>
           <div className="shrink-0 text-xs opacity-70 flex flex-col gap-1 text-right self-right py-1">
             <div>{inputFValue.toPrecision(3)}</div>
             {selectedForKO ? (
@@ -71,14 +80,22 @@ export default function FeatureCard(props: {
             <div className="flex flex-row gap-2 w-full">
               <Button
                 className="flex-1 text-xs rounded-sm"
-                variant={targetFValue === refMin ? "default" : "outline"}
+                variant={
+                  inputFValue !== refMin && targetFValue === refMin
+                    ? "default"
+                    : "outline"
+                }
                 onClick={() => setTargetFValue(refMin)}
               >
                 IDRome min ({refMin.toPrecision(3)})
               </Button>
               <Button
                 className="flex-1 text-xs rounded-sm"
-                variant={targetFValue === refMax ? "default" : "outline"}
+                variant={
+                  inputFValue !== refMax && targetFValue === refMax
+                    ? "default"
+                    : "outline"
+                }
                 onClick={() => setTargetFValue(refMax)}
               >
                 IDRome max ({refMax.toPrecision(3)})
