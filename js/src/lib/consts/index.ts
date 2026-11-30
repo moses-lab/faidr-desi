@@ -1,10 +1,10 @@
 import {
-  FEATURE_MINIMUMS as YEAST_FEATURE_MINIMUMS,
+  FEATURE_EXTREMUMS as YEAST_FEATURE_EXTREMUMS,
   FEATURE_WEIGHTS as YEAST_FEATURE_WEIGHTS,
   FEATURE_MEANS as YEAST_FEATURE_MEANS,
 } from "./featureConfiguration/yeast";
 import {
-  FEATURE_MINIMUMS as HUMAN_FEATURE_MINIMUMS,
+  FEATURE_EXTREMUMS as HUMAN_FEATURE_EXTREMUMS,
   FEATURE_WEIGHTS as HUMAN_FEATURE_WEIGHTS,
   FEATURE_MEANS as HUMAN_FEATURE_MEANS,
 } from "./featureConfiguration/human";
@@ -13,11 +13,25 @@ import {
 export const MIN_SEQUENCE_LENGTH = 5;
 /** IDRomes used as feature weights, means, or minimums. */
 export type IDRome = "yeast" | "human";
-/** Feature minimums over different IDRomes for KO design. */
-export const FEATURE_MINIMUMS: Record<IDRome, Record<string, number>> = {
-  yeast: YEAST_FEATURE_MINIMUMS,
-  human: HUMAN_FEATURE_MINIMUMS,
+/** Feature mins+maxes over different IDRomes for KO design. */
+export const FEATURE_EXTREMUMS: Record<
+  IDRome,
+  Record<string, { min: number; max: number }>
+> = {
+  yeast: YEAST_FEATURE_EXTREMUMS,
+  human: HUMAN_FEATURE_EXTREMUMS,
 };
+/** Feature minimums over different IDRomes for KO design. */
+export const FEATURE_MINIMUMS: Record<IDRome, Record<string, number>> = (() => {
+  const extremumsToMins = (ext: Record<string, { min: number }>) =>
+    Object.fromEntries(
+      Object.entries(ext).map(([featName, r]) => [featName, r.min]),
+    );
+  return {
+    yeast: extremumsToMins(YEAST_FEATURE_EXTREMUMS),
+    human: extremumsToMins(HUMAN_FEATURE_EXTREMUMS),
+  };
+})();
 /** Feature means over different IDRomes for Z-score computation. */
 export const FEATURE_MEANS_FOR_ZSCORE: Record<
   IDRome,
