@@ -5,6 +5,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import type { IDRome } from "@/lib/consts";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
 
@@ -14,6 +15,7 @@ export default function FeatureCard(props: {
   inputFValue: number;
   extremumFValues: { min: number; max: number };
   targetFValueState: [number, (_: number) => void];
+  idrome: IDRome;
 }) {
   const {
     disabled,
@@ -21,6 +23,7 @@ export default function FeatureCard(props: {
     inputFValue,
     extremumFValues: { min: refMin, max: refMax },
     targetFValueState: [targetFValue, setTargetFValue],
+    idrome,
   } = props;
   const selectedForKO = inputFValue !== targetFValue;
   const [customTargetText, setCustomTargetText] = useState("");
@@ -62,7 +65,9 @@ export default function FeatureCard(props: {
             Target value for {featureID}
           </div>
           <div className="flex flex-col gap-2 bg-accent p-2 rounded-md">
-            <div className="text-center">Set to extreme values from IDRome</div>
+            <div className="text-center">
+              Set to extreme values from {idrome} IDRome
+            </div>
             <div className="flex flex-row gap-2 w-full">
               <Button
                 className="flex-1 text-xs rounded-sm"

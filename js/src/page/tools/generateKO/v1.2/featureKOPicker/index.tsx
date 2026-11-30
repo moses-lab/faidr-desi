@@ -4,21 +4,29 @@ import Preamble from "./preamble";
 import FeatureKOList from "./featureKOList";
 import { useFeatureMetadataScroller } from "@/contexts/featureMetadataSectionContext";
 import { findFeaturesDifferent } from "../utils";
+import type { IDRome } from "@/lib/consts";
 
 export default function FeatureKOPicker(props: {
   disabled: boolean;
   featureVector: Record<string, number>;
   featureExtremums: Record<string, { min: number; max: number }>;
-  featureTargetsState: [Record<string, number>, (_: Record<string, number>) => void]
+  featureTargetsState: [
+    Record<string, number>,
+    (_: Record<string, number>) => void,
+  ];
+  idrome: IDRome;
 }) {
   const {
     disabled,
     featureVector,
     featureExtremums,
     featureTargetsState: [featureTargets, setFeatureTargets],
+    idrome,
   } = props;
   const scrollToFeatureMetadata = useFeatureMetadataScroller();
-  const featuresDifferent = featureTargets ? findFeaturesDifferent(featureVector, featureTargets) : [];
+  const featuresDifferent = featureTargets
+    ? findFeaturesDifferent(featureVector, featureTargets)
+    : [];
   const numFeaturesKO = featuresDifferent.length;
   return (
     <div
@@ -33,6 +41,7 @@ export default function FeatureKOPicker(props: {
         featureVector={featureVector}
         featureExtremums={featureExtremums}
         featureTargetsState={[featureTargets, setFeatureTargets]}
+        idrome={idrome}
       ></FeatureKOList>
       <span
         className="text-sm text-muted-foreground hover:underline hover:-translate-y-px"

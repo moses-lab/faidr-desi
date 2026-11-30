@@ -2,6 +2,7 @@ import { compareStrings } from "@/lib/utils";
 import FeatureCard from "./featureCard";
 import { useMemo, useState } from "react";
 import { Input } from "@/components/ui/input";
+import type { IDRome } from "@/lib/consts";
 
 export default function FeatureKOList(props: {
   disabled: boolean;
@@ -11,12 +12,14 @@ export default function FeatureKOList(props: {
     Record<string, number>,
     (_: Record<string, number>) => void,
   ];
+  idrome: IDRome;
 }) {
   const {
     disabled,
     featureVector,
     featureExtremums,
     featureTargetsState: [featureTargets, setFeatureTargets],
+    idrome,
   } = props;
   const [search, setSearch] = useState("");
   const stdSearch = search.trim().toLowerCase();
@@ -56,6 +59,7 @@ export default function FeatureKOList(props: {
                     [f]: value,
                   }),
               ]}
+              idrome={idrome}
             />
           </li>
         ))}

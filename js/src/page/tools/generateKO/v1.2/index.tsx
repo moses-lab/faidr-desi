@@ -100,6 +100,7 @@ export default function GenerateKOArea(props: {
         featureExtremums={featureExtremums}
         disabled={freezeInputs}
         featureTargetsState={[featureTargets, setFeatureTargets]}
+        idrome={idrome}
       ></FeatureKOPicker>
       <div className="flex flex-col gap-2 p-4 border rounded-md border-primary">
         <p className="font-bold underline">Submit your design job</p>
