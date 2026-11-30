@@ -33,10 +33,10 @@ export default function FeatureKOPicker(props: {
         <p className="flex-1 text-left text-foreground text-md font-bold underline">
           Pick features to knockout
         </p>
-        <p className="text-right">
+        <p className="text-right text-muted-foreground text-sm">
           {componentVer === 1.0
-            ? "Using old feature KO UI"
-            : "Use old feature KO UI"}
+            ? "Using old feature knockout UI"
+            : "Use old feature knockout UI"}
         </p>
         <Switch
           className="data-checked:bg-muted-foreground data-unchecked:bg-muted-foreground"
