@@ -1,5 +1,4 @@
 import { Alert } from "@/components/ui/alert";
-import { cn } from "@/lib/utils";
 import type { FeatureCardData } from "@/types/generateKO";
 import Preamble from "./preamble";
 import FeatureKOLists from "./featureKOLists";
@@ -21,13 +20,14 @@ export default function FeatureKOPicker(props: {
   } = props;
   const scrollToFeatureMetadata = useFeatureMetadataScroller();
   const numFeaturesKO = KOList.length;
+  // Nov 30th, 2026
+  // --------------
+  // (v1.2)
+  // used to be div border, but the div with border lives in featureKOPicker top level
+  // to allow me to put my version picker in the div
+  // now this just returns unbounded react fragments (<></>)
   return (
-    <div
-      className={cn(
-        "flex flex-col gap-2 p-4 border rounded-md",
-        disabled ? "border-input opacity-50" : "border-primary",
-      )}
-    >
+    <>
       <Preamble />
       <FeatureKOLists
         disabled={disabled}
@@ -47,6 +47,6 @@ export default function FeatureKOPicker(props: {
           ? `Setting ${numFeaturesKO} feature${numFeaturesKO > 1 ? "s" : ""} to IDRome minimum`
           : "Please choose at least one feature to knockout (set to IDRome minimum)"}
       </Alert>
-    </div>
+    </>
   );
 }

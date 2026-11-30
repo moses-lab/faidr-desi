@@ -43,7 +43,7 @@ export default function FeatureKOList(props: {
         value={search}
         onChange={(e) => setSearch(e.target.value)}
       />
-      <ul className="not-sm:flex not-sm:flex-col sm:grid sm:grid-cols-2 h-50 border p-1.5 gap-2 overflow-y-scroll">
+      <ul className="not-sm:flex not-sm:flex-col sm:grid sm:grid-cols-2 max-h-50 border p-1.5 gap-1 overflow-y-scroll">
         {featureIDsFiltered.map((f) => (
           <li key={f}>
             <FeatureCard

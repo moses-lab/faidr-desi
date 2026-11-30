@@ -35,7 +35,7 @@ export default function FeatureCard(props: {
       <PopoverTrigger className="w-full">
         <div
           className={cn(
-            "items-center flex flex-row text-sm rounded-sm px-1.5",
+            "items-center flex flex-row text-sm rounded-sm px-1.5 hover:-translate-y-0.5",
             selectedForKO
               ? "text-background bg-primary border-primary"
               : "bg-card border-card",

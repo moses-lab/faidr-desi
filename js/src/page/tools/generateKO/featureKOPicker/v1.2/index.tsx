@@ -1,9 +1,8 @@
 import { Alert } from "@/components/ui/alert";
-import { cn } from "@/lib/utils";
 import Preamble from "./preamble";
 import FeatureKOList from "./featureKOList";
 import { useFeatureMetadataScroller } from "@/contexts/featureMetadataSectionContext";
-import { findFeaturesDifferent } from "../utils";
+import { findFeaturesDifferent } from "@/lib/utils";
 import type { IDRome } from "@/lib/consts";
 
 export default function FeatureKOPicker(props: {
@@ -28,13 +27,14 @@ export default function FeatureKOPicker(props: {
     ? findFeaturesDifferent(featureVector, featureTargets)
     : [];
   const numFeaturesKO = featuresDifferent.length;
+  // Nov 30th, 2026
+  // --------------
+  // (v1.2)
+  // used to be div border, but the div with border lives in featureKOPicker top level
+  // to allow me to put my version picker in the div
+  // now this just returns unbounded react fragments (<></>)
   return (
-    <div
-      className={cn(
-        "flex flex-col gap-2 p-4 border rounded-md",
-        disabled ? "border-input opacity-50" : "border-primary",
-      )}
-    >
+    <>
       <Preamble />
       <FeatureKOList
         disabled={disabled}
@@ -54,6 +54,6 @@ export default function FeatureKOPicker(props: {
           ? `Changing ${numFeaturesKO} feature${numFeaturesKO > 1 ? "s" : ""} in input sequence`
           : "Please choose at least one feature to knockout (change the value of)"}
       </Alert>
-    </div>
+    </>
   );
 }
