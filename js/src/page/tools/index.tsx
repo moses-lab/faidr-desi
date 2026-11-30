@@ -1,7 +1,6 @@
 import GenerateMimic from "@/page/tools/generateMimic";
 import {
   FEATURE_CONFIGURATION,
-  FEATURE_MINIMUMS,
   FEATURE_WEIGHTS,
   type IDRome,
 } from "@/lib/consts";
