@@ -1,9 +1,9 @@
-import { cn, compareStrings, findFeaturesDifferent } from "@/lib/utils";
+import { cn, compareStrings } from "@/lib/utils";
 import { useState } from "react";
 import FeatureKOPickerV1_0 from "./v1.0";
 import FeatureKOPickerV1_2 from "./v1.2";
 import type { FeatureCardData } from "@/types/generateKO";
-import { FEATURE_EXTREMUMS, type IDRome } from "@/lib/consts";
+import { FEATURE_EXTREMUMS, FEATURE_MINIMUMS, type IDRome } from "@/lib/consts";
 import { Switch } from "@/components/ui/switch";
 
 export default function FeatureKOPicker(props: {
@@ -52,6 +52,7 @@ export default function FeatureKOPicker(props: {
           disabled={disabled}
           featureVector={featureVector}
           featureTargetsState={[featureTargets, setFeatureTargets]}
+          featureMinimums={FEATURE_MINIMUMS[idrome]}
         ></FeatureKOPickerV1_0_StateWrapper>
       )}
       {componentVer === 1.2 && (
@@ -73,25 +74,14 @@ function FeatureKOPickerV1_0_StateWrapper(props: {
     Record<string, number>,
     (_: Record<string, number>) => void,
   ];
+  featureMinimums: Record<string, number>;
 }) {
   const {
     disabled,
     featureVector,
-    featureTargetsState: [featureTargets, setFeatureTargets],
+    featureTargetsState: [_, setFeatureTargets],
+    featureMinimums,
   } = props;
-  const featuresDifferent =
-    (featureVector &&
-      featureTargets &&
-      findFeaturesDifferent(featureVector, featureTargets)) ||
-    [];
-  const KOFeatureTargets = featureTargets
-    ? Object.fromEntries(
-        featuresDifferent.map((featName) => [
-          featName,
-          featureTargets[featName],
-        ]),
-      )
-    : {};
   const [defaultList, setDefaultList] = useState(() =>
     Object.entries(featureVector)
       .map(([featureID, value]) => ({
@@ -103,23 +93,23 @@ function FeatureKOPickerV1_0_StateWrapper(props: {
       .sort((a, b) => compareStrings(a.searchKey, b.searchKey)),
   );
   const [KOList, setKOList_] = useState<FeatureCardData[]>([]);
-  const setKOList = (l: FeatureCardData[]) => {
-    const KOFeatures = new Set(KOList.map((i) => i.propKey));
+  const setKOList = (newKOList: FeatureCardData[]) => {
+    const KOFeatures = new Set(newKOList.map((i) => i.propKey));
     const newFeatureTargets = Object.fromEntries(
       Object.entries(featureVector).map(([id, val]) => [
         id,
-        KOFeatures.has(id) ? KOFeatureTargets[id] : val,
+        KOFeatures.has(id) ? featureMinimums[id] : val,
       ]),
     );
     setFeatureTargets(newFeatureTargets);
-    setKOList_(l);
+    setKOList_(newKOList);
   };
   return (
     <FeatureKOPickerV1_0
       disabled={disabled}
       defaultListState={[defaultList, setDefaultList]}
       KOListState={[KOList, setKOList]}
-      KOFeatureTargets={KOFeatureTargets}
+      KOFeatureTargets={featureMinimums}
       featureVector={featureVector}
     ></FeatureKOPickerV1_0>
   );
