@@ -42,3 +42,11 @@ Backend:
 Frontend:
 - Custom designed sequence length picker component, beside RNGPicker
 - Percent identity between two different length sequences is not reported
+
+## [1.2.0] - 2026-11-30
+
+### Added
+
+IDRome maximum and custom feature targets can now be used in feature
+knockout designs. Old panel remains available via a switch at the
+top of the div.
