@@ -1,6 +1,5 @@
 import { Alert } from "@/components/ui/alert";
 import { cn } from "@/lib/utils";
-import type { FeatureCardData } from "@/types/generateKO";
 import Preamble from "./preamble";
 import FeatureKOList from "./featureKOList";
 import { useFeatureMetadataScroller } from "@/contexts/featureMetadataSectionContext";
