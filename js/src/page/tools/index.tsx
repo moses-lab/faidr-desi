@@ -36,9 +36,7 @@ export default function Tool(props: {
       <GenerateKOArea
         sequence={sequence}
         featureConfiguration={FEATURE_CONFIGURATION}
-        featureWeights={FEATURE_WEIGHTS[idrome]}
         freezeInputsState={freezeInputsState}
-        KOFeatureTargets={FEATURE_MINIMUMS[idrome]}
         idromeState={[idrome, setIdrome]}
       ></GenerateKOArea>
     );
